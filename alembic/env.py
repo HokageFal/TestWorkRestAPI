@@ -4,9 +4,10 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 import asyncio
+import os
 
-from app.core.config import settings
-from app.db.models import Base, Wallet, Transaction
+from app.db.models.base import Base
+from app.db.models import *
 
 config = context.config
 
@@ -15,8 +16,11 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
+def get_database_url():
+    return os.getenv("DATABASE_URL")
+
 def run_migrations_offline() -> None:
-    url = settings.DATABASE_URL
+    url = get_database_url()
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -35,7 +39,10 @@ def do_run_migrations(connection: Connection) -> None:
 
 async def run_async_migrations() -> None:
     configuration = config.get_section(config.config_ini_section)
-    configuration["sqlalchemy.url"] = settings.DATABASE_URL.replace("postgresql://", "postgresql+asyncpg://")
+
+    configuration["sqlalchemy.url"] = get_database_url().replace(
+        "postgresql://", "postgresql+asyncpg://"
+    )
     
     connectable = async_engine_from_config(
         configuration,
