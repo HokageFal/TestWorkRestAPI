@@ -8,15 +8,9 @@ class OrganizationPhone(Base):
     __tablename__ = "organization_phones"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-
     organization_id: Mapped[int] = mapped_column(
-        ForeignKey("organizations.id"),
-        nullable=False
+        ForeignKey("organizations.id"), nullable=False
     )
-
     phone: Mapped[str] = mapped_column(String(50), nullable=False)
 
-    organization = relationship(
-        "Organization",
-        back_populates="phones"
-    )
+    organization = relationship("Organization", back_populates="phones")

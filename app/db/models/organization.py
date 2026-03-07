@@ -10,24 +10,20 @@ class Organization(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     name: Mapped[str] = mapped_column(String(255), index=True, nullable=False)
 
-    building_id: Mapped[int] = mapped_column(
-        ForeignKey("buildings.id"),
-        nullable=False
-    )
+    building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id"), nullable=False)
 
-    building = relationship(
-        "Building",
-        back_populates="organizations"
-    )
+    building = relationship("Building", back_populates="organizations", lazy="selectin")
 
     phones = relationship(
         "OrganizationPhone",
         back_populates="organization",
-        cascade="all, delete-orphan"
+        cascade="all, delete-orphan",
+        lazy="selectin",
     )
 
     activities = relationship(
         "Activity",
         secondary="organization_activities",
-        back_populates="organizations"
+        back_populates="organizations",
+        lazy="selectin",
     )

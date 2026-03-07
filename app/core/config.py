@@ -1,0 +1,7 @@
+import os
+
+
+DATABASE_URL = os.getenv(
+    "DATABASE_URL", "postgresql+asyncpg://postgres:postgres@localhost:5432/app_db"
+)
+API_KEY = os.getenv("API_KEY", "")
